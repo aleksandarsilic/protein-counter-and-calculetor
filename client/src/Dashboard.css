@@ -1,0 +1,621 @@
+.dashboard-page {
+  min-height: 100vh;
+  background: #FAF6F0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 240px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dashboard-header,
+.dashboard-content {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #EFE6DA;
+}
+
+.dashboard-greeting h2 {
+  margin: 0;
+  font-family: "Georgia", serif;
+  font-size: 20px;
+  color: #3D2B1F;
+}
+
+.dashboard-greeting p {
+  margin: 2px 0 0 0;
+  font-size: 13px;
+  color: #9C8776;
+}
+
+.dashboard-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8B5A3C, #5C3A22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FAF6F0;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.dashboard-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+.body-stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #efe6da;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #6b5744;
+  font-weight: 600;
+}
+
+.body-stats-note {
+  font-weight: 400;
+  font-size: 11px;
+  color: #9c8776;
+}
+
+.progress-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 32px;
+  border: 1px solid #EFE6DA;
+  box-shadow: 0 12px 40px rgba(61, 39, 27, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.progress-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring-value strong {
+  font-size: 22px;
+  color: #3D2B1F;
+}
+
+.progress-ring-value span {
+  font-size: 11px;
+  color: #9C8776;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.progress-details h3 {
+  margin: 0 0 6px 0;
+  color: #3D2B1F;
+  font-size: 17px;
+}
+
+.progress-details p {
+  margin: 0 0 16px 0;
+  color: #9C8776;
+  font-size: 13px;
+}
+
+.macro-row {
+  display: flex;
+  gap: 20px;
+}
+
+.macro-pill {
+  text-align: left;
+}
+
+.macro-pill strong {
+  display: block;
+  font-size: 15px;
+  color: #8B5A3C;
+}
+
+.macro-pill span {
+  font-size: 11px;
+  color: #A69381;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.section-title h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #3D2B1F;
+}
+
+.add-meal-btn {
+  background: #3D2B1F;
+  color: #FAF6F0;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-meal-btn:hover {
+  background: #5C3A22;
+}
+
+.empty-state {
+  background: #FFFFFF;
+  border: 1px dashed #E0D2C0;
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  color: #A69381;
+}
+
+.empty-state-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #E8D5BE, #C8A17E);
+}
+
+.empty-state p {
+  margin: 10px 0 0 0;
+  font-size: 13px;
+}
+
+.quick-add-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.quick-add-item {
+  background: #FFFFFF;
+  border: 1px solid #EFE6DA;
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.quick-add-item:hover {
+  border-color: #C8A17E;
+  background: #FBF8F4;
+}
+
+.quick-add-item .quick-add-icon {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8B5A3C, #5C3A22);
+  color: #FAF6F0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.quick-add-item span {
+  font-size: 12px;
+  color: #6B5744;
+  font-weight: 500;
+}
+
+/* ---- Welcome entrance animation ---- */
+.dashboard-header,
+.dashboard-content {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.dashboard-header.entered,
+.dashboard-content.entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.dashboard-content.entered .anim-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dashboard-content.entered .anim-item:nth-child(2) {
+  transition-delay: 0.15s;
+}
+.dashboard-content.entered .anim-item:nth-child(3) {
+  transition-delay: 0.25s;
+}
+.dashboard-content.entered .anim-item:nth-child(4) {
+  transition-delay: 0.35s;
+}
+
+/* ---- Logout ---- */
+.dashboard-avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #E0D2C0;
+  color: #8B5A3C;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.logout-btn:hover {
+  background: #8B5A3C;
+  color: #FFF;
+}
+
+/* ---- First meal onboarding ---- */
+.first-meal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 48px 24px;
+  background: linear-gradient(180deg, #FFFFFF, #FBF8F4);
+  border: 1.5px dashed #D9C3A8;
+}
+
+.first-meal-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F4EDE4, #E8D5BE);
+  box-shadow: inset 0 0 0 1px rgba(139, 90, 60, 0.15);
+  margin-bottom: 6px;
+}
+
+.first-meal-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.first-meal h4 {
+  margin: 0;
+  color: #3D2B1F;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.first-meal p {
+  margin: 0;
+  color: #9C8776;
+  font-size: 13px;
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+/* ---- Meal list ---- */
+.meal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meal-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #FFFFFF;
+  border: 1px solid #EFE6DA;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 20px rgba(61, 39, 27, 0.06);
+}
+
+.meal-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #EFE6DA;
+}
+
+.meal-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.meal-info strong {
+  font-size: 15px;
+  color: #3D2B1F;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meal-info span {
+  font-size: 13px;
+  color: #9C8776;
+}
+
+/* ---- Meal picker modal ---- */
+.meal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(40, 26, 16, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 50;
+}
+
+.meal-modal {
+  position: relative;
+  background: #FFF;
+  border-radius: 18px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 26px;
+  box-shadow: 0 24px 70px rgba(40, 26, 16, 0.35);
+}
+
+.meal-modal > h3 {
+  margin: 0 0 4px;
+  color: #3D2B1F;
+  font-size: 20px;
+}
+
+.meal-modal-sub {
+  margin: 0 0 16px;
+  color: #9C8776;
+  font-size: 13px;
+}
+
+.meal-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: #F4EDE4;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  color: #6B5744;
+  cursor: pointer;
+}
+
+.meal-loading {
+  text-align: center;
+  color: #9C8776;
+  padding: 40px 0;
+}
+
+.meal-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.meal-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FBF8F4;
+  border: 1px solid #EFE6DA;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.meal-suggestion:hover {
+  border-color: #8B5A3C;
+  transform: translateY(-1px);
+}
+
+.meal-suggestion img {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.meal-suggestion span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3D2B1F;
+  line-height: 1.3;
+}
+
+/* ---- Recipe view ---- */
+.recipe-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-hero {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  background: #EFE6DA;
+}
+
+.recipe-view h3 {
+  margin: 0;
+  color: #3D2B1F;
+  font-size: 22px;
+}
+
+.recipe-category {
+  display: inline-block;
+  margin-top: 6px;
+  background: #F4EDE4;
+  color: #8B5A3C;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.recipe-section {
+  margin-top: 18px;
+}
+
+.recipe-section h4 {
+  margin: 0 0 8px;
+  color: #3D2B1F;
+  font-size: 15px;
+}
+
+.recipe-ingredients {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recipe-ingredients li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #3D2B1F;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #EFE6DA;
+}
+
+.recipe-measure {
+  color: #9C8776;
+}
+
+.recipe-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recipe-steps li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4A382A;
+}
+
+.add-recipe-btn {
+  margin-top: 22px;
+  background: #8B5A3C;
+  color: #FFF;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.add-recipe-btn:hover {
+  background: #6f452c;
+}
+
+/* ---- Animated goal ring ---- */
+.progress-ring circle:last-child {
+  transition: stroke-dashoffset 0.15s linear;
+}

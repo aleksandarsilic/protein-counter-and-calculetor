@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+credentials.ts
+*.log
+.DS_Store
+coverage/

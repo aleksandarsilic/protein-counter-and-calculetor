@@ -1,0 +1,7 @@
+cd server
+npm run dev
+
+cd client
+npm run dev
+
+http://localhost:5173/
