@@ -1,0 +1,60 @@
+[package]
+name = "protein-server"
+version = "0.1.0"
+edition = "2021"
+description = "Rust rebuild of the protein tracker API"
+publish = false
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio",
+    "any",
+    "mysql",
+    "sqlite",
+    "macros",
+    "chrono",
+    "uuid",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+argon2 = "0.5"
+aes-gcm = "0.10"
+rand = "0.8"
+base64 = "0.22"
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+dotenvy = "0.15"
+url = "2"
+percent-encoding = "2"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "set-header", "limit", "fs", "cors"] }
+subtle = "2"
+zeroize = "1"
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "rustls-tls",
+    "gzip",
+    "brotli",
+] }
+lettre = { version = "0.11", default-features = false, features = [
+    "builder",
+    "smtp-transport",
+    "tokio1",
+    "tokio1-rustls-tls",
+    "pool",
+] }
+axum-extra = "0.12.6"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

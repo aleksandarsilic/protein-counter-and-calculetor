@@ -1,0 +1,24 @@
+# Edge reverse proxy with automatic Let's Encrypt HTTPS.
+# DOMAIN is injected by docker-compose from the root .env file.
+{
+	admin off
+	auto_https on
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Everything goes to the one service. It serves /api/* and the built client
+	# from the same origin, which is what lets the client send same-origin
+	# requests and keeps the Content-Security-Policy at connect-src 'self'.
+	reverse_proxy server:5000
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		# Do not advertise the proxy to clients.
+		-Server
+	}
+}

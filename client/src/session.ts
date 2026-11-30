@@ -1,14 +1,12 @@
-// Simple localStorage-backed session so the user stays logged in after refresh.
+// localStorage-backed session.
+//
+// The token is opaque: the server signs it and keeps the only copy of the
+// matching hash, so nothing here parses it or assumes its shape. Only the
+// fields the UI needs to render before the first network call are cached.
 
-export interface SessionUser {
-  id: string;
-  fullName: string;
-  email: string;
-  isVerified: boolean;
-  weightKg: number | null;
-  heightCm: number | null;
-  age: number | null;
-}
+import type { AuthUser } from "./api";
+
+export type SessionUser = AuthUser;
 
 export interface Session {
   token: string;
@@ -28,6 +26,8 @@ export function loadSession(): Session | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Session;
     if (!parsed.token || !parsed.user) return null;
+    // The API always sends these; a stale cache from an older build may not.
+    parsed.user.isVerified = parsed.user.isVerified === true;
     return parsed;
   } catch {
     return null;

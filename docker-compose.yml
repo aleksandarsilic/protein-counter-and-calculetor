@@ -1,0 +1,155 @@
+# Production stack: Caddy (HTTPS edge) + server (Rust/Axum, serving the built
+# client itself) + MySQL.
+# Copy .env.prod.example to .env in the project root and run:
+#   docker compose up -d --build
+#
+# There is no second web server: the Rust server serves the built client, so
+# there is one origin, one CSP, and no way for the bundle and the API to drift
+# apart.
+#
+# MySQL is the only database. The server refuses to boot in production on SQLite,
+# because a file in a container's writable layer is lost on every redeploy and
+# differs between replicas.
+#
+# The server also refuses to boot without JWT_SECRET / ENCRYPTION_KEY.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - server
+    networks:
+      - prodnet
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      # utf8mb4 with a case-insensitive collation: the schema is written against
+      # it, and a narrower default would fail on non-Latin names at write time.
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # The app does its own readiness checking and retries, so a slow first boot
+      # must not be treated as a crash loop.
+      - --max-connections=200
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-protein}
+      MYSQL_USER: ${MYSQL_USER:-protein}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      # Only used when the data directory is initialised, i.e. the first boot.
+      # Changing it later does not change the stored user's password.
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    # Not published to the host. The server reaches it over the internal network,
+    # so the port is not exposed to anything outside this stack.
+    expose:
+      - "3306"
+    healthcheck:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - -h
+        - 127.0.0.1
+        - -u
+        - root
+        - -p${MYSQL_ROOT_PASSWORD}
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - dbnet
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "5000"
+      PUBLIC_URL: https://${DOMAIN}
+      CLIENT_URL: https://${DOMAIN}
+      # The browser build calls the API on the same origin, so no cross-origin
+      # access is needed for it. The packaged app (iOS/Android) is loaded from
+      # disk and always calls from a local scheme, so the server allows that
+      # origin on its own; list extra origins here only if the web build is
+      # served from somewhere else.
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      # The address published in /.well-known/security.txt.
+      SECURITY_CONTACT_EMAIL: ${SECURITY_CONTACT_EMAIL:-}
+      # Required in production. The credentials are the same ones the db service
+      # was initialised with.
+      DATABASE_URL: mysql://${MYSQL_USER:-protein}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE:-protein}
+      # Ceiling on concurrent connections. MySQL's own limit is 200 above; leave
+      # room for the health check and an operator's session.
+      DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-10}
+      # A fresh MySQL container takes tens of seconds to initialise. These keep
+      # the app waiting for its database instead of crash-looping beside it.
+      DATABASE_CONNECT_RETRIES: ${DATABASE_CONNECT_RETRIES:-40}
+      DATABASE_CONNECT_RETRY_DELAY: ${DATABASE_CONNECT_RETRY_DELAY:-2}
+      JWT_SECRET: ${JWT_SECRET}
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-604800}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      # "smtp" uses the settings above. "log" writes the message to stdout and is
+      # only useful for a staging box with no mail credentials.
+      MAILER_TRANSPORT: ${MAILER_TRANSPORT:-auto}
+      FOOD_CACHE_TTL_SECONDS: ${FOOD_CACHE_TTL_SECONDS:-86400}
+      FOOD_UPSTREAM_TIMEOUT_SECONDS: ${FOOD_UPSTREAM_TIMEOUT_SECONDS:-8}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      # Never hand back the code in the API response in production. The server
+      # also refuses this in production, so setting it here is belt and braces.
+      EXPOSE_DEV_CODES: "false"
+    # Waiting for the health check rather than just for the container to start
+    # means the first migration runs against a server that is actually accepting
+    # connections. The retry settings above cover the case where it is not.
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "5000"
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:5000/api/health
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - prodnet
+      - dbnet
+
+volumes:
+  caddy_data:
+  caddy_config:
+  db_data:
+
+networks:
+  prodnet:
+  # Only the two services that talk to the database are attached, so nothing
+  # that fronts the internet can reach the port even if a firewall rule is missed.
+  dbnet:
+    internal: true

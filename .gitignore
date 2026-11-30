@@ -1,0 +1,40 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env
+.env.local
+.env.*.local
+.env.prod
+coverage/
+
+server/data/
+server/target/
+/data/
+
+# Capacitor: the native projects are source and are committed on purpose. These
+# are the build outputs and per-machine settings inside them.
+client/android/.gradle/
+client/android/build/
+client/android/app/build/
+client/android/local.properties
+client/android/.idea/
+client/android/captures/
+client/android/app/release/
+client/android/app/src/main/assets/public/
+client/android/app/src/main/assets/capacitor.config.json
+client/android/app/src/main/assets/capacitor.plugins.json
+client/ios/App/App/public/
+client/ios/App/App/capacitor.config.json
+client/ios/App/Pods/
+client/ios/App/Podfile.lock
+client/ios/App/build/
+client/ios/App/output/
+client/ios/DerivedData/
+client/ios/App/App.xcworkspace/xcuserdata/
+
+# Signing material must never be committed.
+*.keystore
+*.jks
+*.p12
+*.mobileprovision

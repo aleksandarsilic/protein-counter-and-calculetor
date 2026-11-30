@@ -1,0 +1,45 @@
+.legal-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 20px 24px 28px;
+}
+
+.legal-footer-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legal-footer-copyright {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.legal-footer-link {
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+}
+
+.legal-footer-link:hover {
+  color: var(--primary);
+  text-decoration-color: var(--primary);
+}

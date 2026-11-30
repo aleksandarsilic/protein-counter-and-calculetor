@@ -1,17 +1,26 @@
 import { useState, useRef, KeyboardEvent, ClipboardEvent } from "react";
 import BackgroundWaves from "./Background";
+import { resendCode, verifyCode, type AuthResponse } from "./api";
 import "./VerifyCode.css";
 
-const API_URL = import.meta.env.VITE_API_URL as string;
+const DIGITS = 6;
 
 interface VerifyCodeProps {
   email: string;
-  onVerified: (data: { token: string; user: { id: string; fullName: string; email: string; isVerified: boolean; weightKg: number | null; heightCm: number | null; age: number | null } }) => void;
+  /** Shown when the server handed the code back instead of emailing it. */
+  devCode?: string;
+  onVerified: (data: AuthResponse) => void;
 }
 
-function VerifyCode({ email, onVerified }: VerifyCodeProps) {
-  const [digits, setDigits] = useState<string[]>(["", "", "", "", ""]);
+function VerifyCode({ email, devCode, onVerified }: VerifyCodeProps) {
+  const [digits, setDigits] = useState<string[]>(() => {
+    const blank = new Array<string>(DIGITS).fill("");
+    if (!devCode) return blank;
+    // Pre-fill a code the server returned in dev, so it is not retyped by hand.
+    return devCode.split("").slice(0, DIGITS);
+  });
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
@@ -21,10 +30,7 @@ function VerifyCode({ email, onVerified }: VerifyCodeProps) {
     const next = [...digits];
     next[index] = value;
     setDigits(next);
-
-    if (value && index < 4) {
-      inputsRef.current[index + 1]?.focus();
-    }
+    if (value && index < DIGITS - 1) inputsRef.current[index + 1]?.focus();
   }
 
   function handleKeyDown(index: number, e: KeyboardEvent<HTMLInputElement>) {
@@ -34,38 +40,25 @@ function VerifyCode({ email, onVerified }: VerifyCodeProps) {
   }
 
   function handlePaste(e: ClipboardEvent<HTMLInputElement>) {
-    const pasted = e.clipboardData.getData("text").trim();
-    if (/^[0-9]{5}$/.test(pasted)) {
-      setDigits(pasted.split(""));
-      inputsRef.current[4]?.focus();
-    }
+    const pasted = e.clipboardData.getData("text").replace(/\D/g, "");
+    if (pasted.length !== DIGITS) return;
+    setDigits(pasted.split(""));
+    inputsRef.current[DIGITS - 1]?.focus();
   }
 
   async function handleVerify() {
     const code = digits.join("");
-    if (code.length !== 5) {
-      setError("Enter all 5 digits.");
+    if (code.length !== DIGITS) {
+      setError(`Enter all ${DIGITS} digits.`);
       return;
     }
 
     setError("");
     setLoading(true);
     try {
-      const res = await fetch(`${API_URL}/auth/verify`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, code }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(data.message || "Verification error.");
-        return;
-      }
-
-      onVerified(data);
-    } catch {
-      setError("Could not connect to the server.");
+      onVerified(await verifyCode(email, code));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not connect to the server.");
     } finally {
       setLoading(false);
     }
@@ -74,18 +67,12 @@ function VerifyCode({ email, onVerified }: VerifyCodeProps) {
   async function handleResend() {
     setResending(true);
     setError("");
+    setNotice("");
     try {
-      const res = await fetch(`${API_URL}/auth/resend-code`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.message || "Error sending the code.");
-      }
-    } catch {
-      setError("Could not connect to the server.");
+      await resendCode(email);
+      setNotice("We sent a new code.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not connect to the server.");
     } finally {
       setResending(false);
     }
@@ -97,8 +84,14 @@ function VerifyCode({ email, onVerified }: VerifyCodeProps) {
       <div className="verify-card">
         <h1>Verify your email</h1>
         <p className="verify-subtitle">
-          We sent a 5-digit code to <strong>{email}</strong>
+          We sent a {DIGITS}-digit code to <strong>{email}</strong>
         </p>
+
+        {devCode && (
+          <p className="form-message">
+            Development mode: your code is <strong>{devCode}</strong>
+          </p>
+        )}
 
         <div className="code-inputs">
           {digits.map((digit, i) => (
@@ -107,7 +100,9 @@ function VerifyCode({ email, onVerified }: VerifyCodeProps) {
               ref={(el) => (inputsRef.current[i] = el)}
               type="text"
               inputMode="numeric"
+              autoComplete={i === 0 ? "one-time-code" : "off"}
               maxLength={1}
+              aria-label={`Digit ${i + 1}`}
               value={digit}
               onChange={(e) => handleChange(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
@@ -117,6 +112,7 @@ function VerifyCode({ email, onVerified }: VerifyCodeProps) {
         </div>
 
         {error && <p style={{ color: "#A13D2D", fontSize: "13px", marginBottom: "16px" }}>{error}</p>}
+        {notice && <p style={{ color: "#3D6B4A", fontSize: "13px", marginBottom: "16px" }}>{notice}</p>}
 
         <button className="verify-btn" onClick={handleVerify} disabled={loading}>
           {loading ? "Verifying..." : "Confirm"}

@@ -1,0 +1,280 @@
+/* Mobile / phone responsiveness overrides */
+
+@media (max-width: 600px) {
+  /* Allow scrolling on phone sizes instead of clipping */
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .dashboard-page {
+    overflow: visible;
+    overflow-x: hidden;
+  }
+
+  .signup-page {
+    padding: 16px;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .signup-card {
+    padding: 20px 24px 24px;
+    border-radius: 16px;
+  }
+
+  .dashboard-header {
+    padding: 16px 18px;
+    gap: 10px;
+  }
+
+  .dashboard-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dashboard-greeting h2 {
+    font-size: 18px;
+  }
+
+  .dashboard-greeting p {
+    font-size: 12px;
+  }
+
+  .dashboard-avatar-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dashboard-content {
+    padding: 20px 16px 48px;
+  }
+
+  .body-stats-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .progress-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 24px 18px;
+  }
+
+  .progress-details {
+    text-align: center;
+  }
+
+  .macro-row {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .macro-pill {
+    min-width: 78px;
+  }
+
+  .section-title h3 {
+    font-size: 15px;
+  }
+
+  .add-meal-btn {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .section-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .meal-card {
+    padding: 10px 12px;
+  }
+
+  /* Meal modal: near full screen on phones */
+  .meal-modal-backdrop {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .meal-modal {
+    max-width: none;
+    max-height: 92vh;
+    height: 100%;
+    border-radius: 18px;
+    padding: 22px 18px;
+    margin: 0;
+  }
+
+  .meal-suggestions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .meal-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .meal-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .meal-tab {
+    text-align: center;
+    font-size: 12px;
+    padding: 9px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Food search on phones */
+  .food-search-bar {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .food-search-bar button {
+    width: 100%;
+    padding: 11px;
+  }
+
+  .food-search-item {
+    padding: 8px;
+  }
+
+  .food-search-thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Custom meals + gram adjusters on phones */
+  .custom-form-row.three {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .custom-item {
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .custom-item-info {
+    width: 100%;
+    flex: 0 0 100%;
+  }
+
+  .custom-item-portion,
+  .custom-item-result {
+    align-self: center;
+  }
+
+  .custom-add {
+    margin-left: auto;
+  }
+
+  .food-search-grams,
+  .food-search-total {
+    align-self: center;
+  }
+
+  .food-search-add {
+    margin-left: auto;
+  }
+
+  .recipe-hero {
+    height: 180px;
+  }
+
+  .recipe-view h3 {
+    font-size: 19px;
+  }
+
+  /* Barcode scanner on phones */
+  .barcode-reader-box {
+    min-height: 200px;
+  }
+
+  .barcode-fields {
+    flex-direction: column;
+  }
+
+  .barcode-fields label {
+    min-width: 0;
+  }
+
+  .barcode-img {
+    height: 130px;
+  }
+
+  /* Profile */
+  .profile-page {
+    padding: 16px;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .profile-card {
+    padding: 28px 24px;
+    border-radius: 16px;
+  }
+
+  .profile-card h1 {
+    font-size: 23px;
+  }
+
+  .profile-subtitle {
+    font-size: 13px;
+  }
+
+  .unit-toggle {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .unit-btn {
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .imperial-height {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .signup-card {
+    padding: 16px 18px 20px;
+  }
+
+  .secondary-btn {
+    font-size: 12px;
+  }
+
+  .dashboard-greeting h2 {
+    font-size: 16px;
+  }
+
+  .meal-modal {
+    padding: 18px 14px;
+  }
+
+  .first-meal {
+    padding: 36px 16px;
+  }
+
+  .first-meal-icon {
+    width: 60px;
+    height: 60px;
+  }
+}

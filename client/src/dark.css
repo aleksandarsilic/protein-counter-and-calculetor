@@ -1,0 +1,86 @@
+/* Dark mode refinements.
+   The palette is driven by CSS variables in index.css ([data-theme="dark"]).
+   This file fixes the handful of elements where a single variable is used for
+   both a background and "text on accent" — they need explicit dark values. */
+
+[data-theme="dark"] .barcode-start-btn,
+[data-theme="dark"] .scanner-capture,
+[data-theme="dark"] .custom-create-btn,
+[data-theme="dark"] .add-meal-btn,
+[data-theme="dark"] .install-btn,
+[data-theme="dark"] .quick-chip,
+[data-theme="dark"] .food-search-bar button,
+[data-theme="dark"] .unit-btn.active,
+[data-theme="dark"] .submit-btn,
+[data-theme="dark"] .export-actions button,
+[data-theme="dark"] .verify-btn {
+  background: var(--surface-softer);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+[data-theme="dark"] .quick-chip .quick-chip-meta {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .undo-toast {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+/* Text that sits on green/brown accent fills should stay near-white in dark. */
+[data-theme="dark"] .barcode-add-btn,
+[data-theme="dark"] .scanner-analyze,
+[data-theme="dark"] .scanner-add,
+[data-theme="dark"] .custom-save,
+[data-theme="dark"] .custom-add,
+[data-theme="dark"] .stats-btn.active,
+[data-theme="dark"] .reminder-open-btn,
+[data-theme="dark"] .undo-toast button,
+[data-theme="dark"] .logout-btn:hover,
+[data-theme="dark"] .add-recipe-btn,
+[data-theme="dark"] .food-search-add,
+[data-theme="dark"] .leaderboard-tab.active,
+[data-theme="dark"] .recent-add,
+[data-theme="dark"] .meal-tab.active,
+[data-theme="dark"] .recent-used,
+[data-theme="dark"] .custom-category {
+  color: #fff;
+}
+
+/* Stat density chips keep light-mode colors; soften them slightly in dark. */
+[data-theme="dark"] .density {
+  background: var(--surface-softer);
+  color: var(--primary-soft);
+}
+
+[data-theme="dark"] .density-excellent,
+[data-theme="dark"] .density-high {
+  background: #16251f;
+  color: #6fd3b4;
+}
+
+[data-theme="dark"] .density-good {
+  background: #27290f;
+  color: #d8c46a;
+}
+
+[data-theme="dark"] .density-low {
+  background: #2c1a15;
+  color: #f09a76;
+}
+
+/* Meal thumbnails / product images sit on a tinted placeholder. */
+[data-theme="dark"] .meal-thumb-fallback,
+[data-theme="dark"] .food-search-thumb-fallback,
+[data-theme="dark"] .leaderboard-thumb {
+  background: var(--surface-softer);
+}
+
+/* Prevent bright white scan/viewer areas from blinding in dark mode. */
+[data-theme="dark"] .barcode-reader-box video,
+[data-theme="dark"] .recipe-view img,
+[data-theme="dark"] .recipe-hero {
+  filter: brightness(0.9);
+}

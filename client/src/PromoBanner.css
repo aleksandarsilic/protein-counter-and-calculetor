@@ -2,19 +2,19 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  background: linear-gradient(135deg, #3d2b1f, #5c3a22);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-dark-hover));
   border-radius: 16px;
   padding: 18px 20px;
   margin-bottom: 20px;
-  color: #faf6f0;
+  color: var(--bg);
 }
 
 .promo-badge {
   flex-shrink: 0;
   padding: 6px 10px;
   border-radius: 8px;
-  background: #c8a17e;
-  color: #3d2b1f;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -34,17 +34,17 @@
 
 .promo-copy span {
   font-size: 12px;
-  color: #e8d5be;
+  color: var(--primary-faint);
   line-height: 1.4;
 }
 
 .promo-btn {
   flex-shrink: 0;
   padding: 10px 16px;
-  border: 1px solid #e8d5be;
+  border: 1px solid var(--primary-faint);
   border-radius: 10px;
   background: transparent;
-  color: #faf6f0;
+  color: var(--bg);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;

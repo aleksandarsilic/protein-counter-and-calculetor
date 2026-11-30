@@ -1,0 +1,162 @@
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.leaderboard-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.leaderboard-tab {
+  flex: 1;
+  background: var(--surface-soft);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.leaderboard-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+
+.leaderboard-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.leaderboard-note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted-strong);
+}
+
+.leaderboard-empty {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.leaderboard-rank {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-softer);
+  color: var(--text-soft);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.leaderboard-rank.gold {
+  background: #F4C95D;
+  color: #5C4300;
+}
+
+.leaderboard-rank.silver {
+  background: #D8D8DE;
+  color: #3A3A44;
+}
+
+.leaderboard-rank.bronze {
+  background: #E0A47A;
+  color: #5C2E12;
+}
+
+.leaderboard-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.leaderboard-info strong {
+  font-size: 13px;
+  color: var(--primary-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leaderboard-info span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.leaderboard-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+.leaderboard-metric {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Inline price entry */
+.leaderboard-price {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.price-prefix {
+  font-size: 12px;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.leaderboard-price input {
+  width: 58px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 13px;
+  text-align: center;
+}
+
+.price-per {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}

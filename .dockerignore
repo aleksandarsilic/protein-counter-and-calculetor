@@ -1,0 +1,25 @@
+# The image builds the client itself, so host build output and dependencies must
+# stay out of the context: a Windows or macOS node_modules copied over the
+# image's Alpine one would break the web build, and the native projects are
+# never used inside the image.
+
+.git
+.github
+.env
+.env.prod
+
+client/node_modules
+client/dist
+client/android
+client/ios
+client/.env.production
+client/.env.local
+client/.env.*.local
+
+server/data
+
+data
+server/target
+
+**/*.log
+**/.DS_Store

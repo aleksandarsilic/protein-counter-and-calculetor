@@ -1,8 +1,42 @@
+:root {
+  --bg: #faf6f0;
+  --surface: #ffffff;
+  --surface-soft: #fbf8f4;
+  --surface-softer: #f4ede4;
+  --surface-input: #ffffff;
+  --text: #3d2b1f;
+  --text-soft: #6b5744;
+  --muted: #9c8776;
+  --muted-strong: #a98c6f;
+  --border: #efe6da;
+  --border-strong: #e8dfd3;
+  --accent: #2f7768;
+  --accent-hover: #25604f;
+  --accent-text: #ffffff;
+  --primary: #8b5a3c;
+  --primary-hover: #6e462c;
+  --primary-dark: #3d2b1f;
+  --primary-dark-hover: #5c3a22;
+  --primary-soft: #c8a17e;
+  --primary-faint: #e8d5be;
+  --ring-track: #f0e6d8;
+  --wave-1: #e8d5be;
+  --wave-2: #c8a17e;
+  --success-bg: #f0f8f4;
+  --success-border: #2f7768;
+  --warm-bg: #fff7ea;
+  --warm-border: #eac89a;
+  --warm-strong: #8a5a1f;
+  --warm-muted: #a9803f;
+  --danger: #a14b35;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
-  background: #faf6f0;
+  background: var(--bg);
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 *,
@@ -14,6 +48,39 @@ body {
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="dark"] {
+  --bg: #171310;
+  --surface: #241d17;
+  --surface-soft: #1e1813;
+  --surface-softer: #2a211a;
+  --surface-input: #2a211a;
+  --text: #f0e9e0;
+  --text-soft: #d2c3b2;
+  --muted: #9b8a77;
+  --muted-strong: #b09a80;
+  --border: #372c22;
+  --border-strong: #443628;
+  --accent: #3fa08c;
+  --accent-hover: #2f7768;
+  --accent-text: #ffffff;
+  --primary: #b07a54;
+  --primary-hover: #c08b64;
+  --primary-dark: #e6d3bd;
+  --primary-dark-hover: #f0e0cc;
+  --primary-soft: #8a6a4a;
+  --primary-faint: #4a3a28;
+  --ring-track: #382d22;
+  --wave-1: #2a2018;
+  --wave-2: #3a2c1e;
+  --success-bg: #1c2a24;
+  --success-border: #3fa08c;
+  --warm-bg: #2b2415;
+  --warm-border: #5c4a22;
+  --warm-strong: #f0c878;
+  --warm-muted: #c9a55a;
+  --danger: #e07a5f;
 }
 
 .page-waves {
@@ -31,6 +98,6 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  color: #9c8776;
+  color: var(--muted);
   font-size: 15px;
 }

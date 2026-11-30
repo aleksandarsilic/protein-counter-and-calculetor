@@ -1,23 +1,21 @@
 import "./PromoBanner.css";
 
-// SAVED — Premium/upgrade promo banner idea.
-// Currently NOT rendered in the app, but the code and styles are kept
-// so it can be re-enabled once the backend (checkout/tier) is ready.
-
 interface PromoBannerProps {
-  onLearnMore?: () => void;
+  onScanBarcode: () => void;
 }
 
-export default function PromoBanner({ onLearnMore }: PromoBannerProps) {
+// A tip that helps the user log a meal, not an advertisement: the app is free
+// and must not imply a paid tier it does not have.
+export default function PromoBanner({ onScanBarcode }: PromoBannerProps) {
   return (
     <div className="anim-item promo-banner">
-      <div className="promo-badge">PRO</div>
+      <div className="promo-badge">TIP</div>
       <div className="promo-copy">
-        <strong>Upgrade to Premium</strong>
-        <span>Unlock meal plans, macro tracking and progress charts.</span>
+        <strong>Logging a meal takes seconds</strong>
+        <span>Scan a barcode and the protein per 100 g is added to today's goal for you.</span>
       </div>
-      <button className="promo-btn" type="button" onClick={onLearnMore}>
-        Learn more
+      <button className="promo-btn" type="button" onClick={onScanBarcode}>
+        Scan a barcode
       </button>
     </div>
   );

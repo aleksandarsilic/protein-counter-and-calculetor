@@ -1,0 +1,111 @@
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.recent-item.added {
+  background: var(--success-bg);
+  border-color: var(--accent);
+}
+
+.recent-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+.recent-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.recent-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recent-name-row strong {
+  font-size: 14px;
+  color: var(--primary-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-count {
+  font-size: 11px;
+  color: var(--primary);
+  background: var(--surface-softer);
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.recent-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.recent-add {
+  background: var(--accent);
+  color: var(--surface);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.recent-add:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.recent-add:disabled {
+  opacity: 0.7;
+}
+
+.recent-empty {
+  text-align: center;
+  padding: 30px 16px;
+  color: var(--muted);
+}
+
+.recent-empty p {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.recent-empty span {
+  font-size: 13px;
+}

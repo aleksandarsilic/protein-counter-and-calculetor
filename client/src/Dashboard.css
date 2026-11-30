@@ -1,10 +1,10 @@
 .dashboard-page {
   min-height: 100vh;
-  background: #FAF6F0;
+  background: var(--bg);
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   box-sizing: border-box;
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .page-waves {
@@ -28,32 +28,32 @@
   align-items: center;
   justify-content: space-between;
   padding: 24px 32px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #EFE6DA;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
 .dashboard-greeting h2 {
   margin: 0;
   font-family: "Georgia", serif;
   font-size: 20px;
-  color: #3D2B1F;
+  color: var(--primary-dark);
 }
 
 .dashboard-greeting p {
   margin: 2px 0 0 0;
   font-size: 13px;
-  color: #9C8776;
+  color: var(--muted);
 }
 
 .dashboard-avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #8B5A3C, #5C3A22);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark-hover));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FAF6F0;
+  color: var(--bg);
   font-weight: 700;
   font-size: 15px;
 }
@@ -81,27 +81,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff;
-  border: 1px solid #efe6da;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px 16px;
   margin-bottom: 20px;
   font-size: 13px;
-  color: #6b5744;
+  color: var(--text-soft);
   font-weight: 600;
 }
 
 .body-stats-note {
   font-weight: 400;
   font-size: 11px;
-  color: #9c8776;
+  color: var(--muted);
 }
 
 .progress-card {
-  background: #FFFFFF;
+  background: var(--surface);
   border-radius: 20px;
   padding: 32px;
-  border: 1px solid #EFE6DA;
+  border: 1px solid var(--border);
   box-shadow: 0 12px 40px rgba(61, 39, 27, 0.06);
   display: flex;
   align-items: center;
@@ -131,25 +131,25 @@
 
 .progress-ring-value strong {
   font-size: 22px;
-  color: #3D2B1F;
+  color: var(--primary-dark);
 }
 
 .progress-ring-value span {
   font-size: 11px;
-  color: #9C8776;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .progress-details h3 {
   margin: 0 0 6px 0;
-  color: #3D2B1F;
+  color: var(--primary-dark);
   font-size: 17px;
 }
 
 .progress-details p {
   margin: 0 0 16px 0;
-  color: #9C8776;
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -165,7 +165,7 @@
 .macro-pill strong {
   display: block;
   font-size: 15px;
-  color: #8B5A3C;
+  color: var(--primary);
 }
 
 .macro-pill span {
@@ -185,12 +185,12 @@
 .section-title h3 {
   margin: 0;
   font-size: 16px;
-  color: #3D2B1F;
+  color: var(--primary-dark);
 }
 
 .add-meal-btn {
-  background: #3D2B1F;
-  color: #FAF6F0;
+  background: var(--primary-dark);
+  color: var(--bg);
   border: none;
   border-radius: 10px;
   padding: 9px 16px;
@@ -200,11 +200,277 @@
 }
 
 .add-meal-btn:hover {
-  background: #5C3A22;
+  background: var(--primary-dark-hover);
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-btn {
+  background: var(--surface-soft);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.stats-btn:hover {
+  background: var(--surface-softer);
+}
+
+.stats-btn.active {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+}
+
+.stats-panel-wrap {
+  margin-bottom: 18px;
+}
+
+/* ---- Install app button ---- */
+.install-btn {
+  background: var(--primary-dark);
+  color: var(--bg);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.install-btn:hover {
+  background: var(--primary-dark-hover);
+}
+
+.theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.theme-btn:hover {
+  background: var(--surface-softer);
+  color: var(--text);
+}
+
+.theme-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---- Evening reminder banner ---- */
+.reminder-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface)7EA;
+  border: 1px solid var(--warm-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.reminder-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.reminder-text strong {
+  font-size: 14px;
+  color: var(--warm-strong);
+}
+
+.reminder-text span {
+  font-size: 12px;
+  color: var(--warm-muted);
+  line-height: 1.4;
+}
+
+.reminder-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reminder-open-btn {
+  background: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reminder-open-btn:hover {
+  background: var(--primary-hover);
+}
+
+.reminder-mute-btn {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--primary-faint);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reminder-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--warm-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ---- Quick add chips ---- */
+.quick-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.quick-add-title span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.quick-add-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.quick-add-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  background: var(--primary-dark);
+  color: var(--bg);
+  border: none;
+  border-radius: 12px;
+  padding: 9px 14px;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  max-width: 180px;
+}
+
+.quick-chip:hover {
+  background: var(--primary-dark-hover);
+}
+
+.quick-chip:active {
+  transform: scale(0.97);
+}
+
+.quick-chip-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.quick-chip-meta {
+  font-size: 11px;
+  color: #D8C3A8;
+  white-space: nowrap;
+}
+
+/* ---- Undo toast ---- */
+.undo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--primary-dark);
+  color: var(--bg);
+  border-radius: 999px;
+  padding: 11px 16px 11px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(61, 39, 27, 0.25);
+  z-index: 1200;
+  animation: toast-in 0.25s ease;
+  max-width: 90vw;
+}
+
+.undo-toast span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.undo-toast button {
+  background: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 .empty-state {
-  background: #FFFFFF;
+  background: var(--surface);
   border: 1px dashed #E0D2C0;
   border-radius: 16px;
   padding: 40px 24px;
@@ -217,7 +483,7 @@
   height: 44px;
   margin: 0 auto;
   border-radius: 12px;
-  background: linear-gradient(135deg, #E8D5BE, #C8A17E);
+  background: linear-gradient(135deg, var(--primary-faint), var(--primary-soft));
 }
 
 .empty-state p {
@@ -233,8 +499,8 @@
 }
 
 .quick-add-item {
-  background: #FFFFFF;
-  border: 1px solid #EFE6DA;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px 12px;
   text-align: center;
@@ -243,8 +509,8 @@
 }
 
 .quick-add-item:hover {
-  border-color: #C8A17E;
-  background: #FBF8F4;
+  border-color: var(--primary-soft);
+  background: var(--surface-soft);
 }
 
 .quick-add-item .quick-add-icon {
@@ -255,15 +521,15 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: linear-gradient(135deg, #8B5A3C, #5C3A22);
-  color: #FAF6F0;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark-hover));
+  color: var(--bg);
   font-size: 15px;
   font-weight: 700;
 }
 
 .quick-add-item span {
   font-size: 12px;
-  color: #6B5744;
+  color: var(--text-soft);
   font-weight: 500;
 }
 
@@ -305,15 +571,15 @@
 /* ---- Logout ---- */
 .dashboard-avatar-wrap {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .logout-btn {
   background: transparent;
   border: 1px solid #E0D2C0;
-  color: #8B5A3C;
+  color: var(--primary);
   font-size: 12px;
   font-weight: 600;
   padding: 6px 14px;
@@ -323,8 +589,8 @@
 }
 
 .logout-btn:hover {
-  background: #8B5A3C;
-  color: #FFF;
+  background: var(--primary);
+  color: var(--surface);
 }
 
 /* ---- First meal onboarding ---- */
@@ -334,7 +600,7 @@
   align-items: center;
   gap: 6px;
   padding: 48px 24px;
-  background: linear-gradient(180deg, #FFFFFF, #FBF8F4);
+  background: linear-gradient(180deg, var(--surface), var(--surface-soft));
   border: 1.5px dashed #D9C3A8;
 }
 
@@ -345,7 +611,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #F4EDE4, #E8D5BE);
+  background: linear-gradient(135deg, var(--surface-softer), var(--primary-faint));
   box-shadow: inset 0 0 0 1px rgba(139, 90, 60, 0.15);
   margin-bottom: 6px;
 }
@@ -357,14 +623,14 @@
 
 .first-meal h4 {
   margin: 0;
-  color: #3D2B1F;
+  color: var(--primary-dark);
   font-size: 17px;
   font-weight: 700;
 }
 
 .first-meal p {
   margin: 0;
-  color: #9C8776;
+  color: var(--muted);
   font-size: 13px;
   max-width: 260px;
   line-height: 1.5;
@@ -381,8 +647,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #FFFFFF;
-  border: 1px solid #EFE6DA;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 10px 14px;
   box-shadow: 0 6px 20px rgba(61, 39, 27, 0.06);
@@ -394,7 +660,7 @@
   border-radius: 10px;
   object-fit: cover;
   flex-shrink: 0;
-  background: #EFE6DA;
+  background: var(--border);
 }
 
 .meal-thumb-fallback {
@@ -412,7 +678,7 @@
 
 .meal-info strong {
   font-size: 15px;
-  color: #3D2B1F;
+  color: var(--primary-dark);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -420,7 +686,7 @@
 
 .meal-info span {
   font-size: 13px;
-  color: #9C8776;
+  color: var(--muted);
 }
 
 /* ---- Meal picker modal ---- */
@@ -437,7 +703,7 @@
 
 .meal-modal {
   position: relative;
-  background: #FFF;
+  background: var(--surface);
   border-radius: 18px;
   max-width: 560px;
   width: 100%;
@@ -449,13 +715,13 @@
 
 .meal-modal > h3 {
   margin: 0 0 4px;
-  color: #3D2B1F;
+  color: var(--primary-dark);
   font-size: 20px;
 }
 
 .meal-modal-sub {
   margin: 0 0 16px;
-  color: #9C8776;
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -463,20 +729,20 @@
   position: absolute;
   top: 14px;
   right: 16px;
-  background: #F4EDE4;
+  background: var(--surface-softer);
   border: none;
   width: 30px;
   height: 30px;
   border-radius: 50%;
   font-size: 18px;
   line-height: 1;
-  color: #6B5744;
+  color: var(--text-soft);
   cursor: pointer;
 }
 
 .meal-loading {
   text-align: center;
-  color: #9C8776;
+  color: var(--muted);
   padding: 40px 0;
 }
 
@@ -490,8 +756,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #FBF8F4;
-  border: 1px solid #EFE6DA;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 8px;
   cursor: pointer;
@@ -500,7 +766,7 @@
 }
 
 .meal-suggestion:hover {
-  border-color: #8B5A3C;
+  border-color: var(--primary);
   transform: translateY(-1px);
 }
 
@@ -515,7 +781,7 @@
 .meal-suggestion span {
   font-size: 13px;
   font-weight: 600;
-  color: #3D2B1F;
+  color: var(--primary-dark);
   line-height: 1.3;
 }
 
@@ -531,20 +797,20 @@
   object-fit: cover;
   border-radius: 14px;
   margin-bottom: 14px;
-  background: #EFE6DA;
+  background: var(--border);
 }
 
 .recipe-view h3 {
   margin: 0;
-  color: #3D2B1F;
+  color: var(--primary-dark);
   font-size: 22px;
 }
 
 .recipe-category {
   display: inline-block;
   margin-top: 6px;
-  background: #F4EDE4;
-  color: #8B5A3C;
+  background: var(--surface-softer);
+  color: var(--primary);
   font-size: 12px;
   font-weight: 600;
   padding: 4px 10px;
@@ -558,7 +824,7 @@
 
 .recipe-section h4 {
   margin: 0 0 8px;
-  color: #3D2B1F;
+  color: var(--primary-dark);
   font-size: 15px;
 }
 
@@ -575,13 +841,13 @@
   display: flex;
   justify-content: space-between;
   font-size: 14px;
-  color: #3D2B1F;
+  color: var(--primary-dark);
   padding-bottom: 6px;
-  border-bottom: 1px dashed #EFE6DA;
+  border-bottom: 1px dashed var(--border);
 }
 
 .recipe-measure {
-  color: #9C8776;
+  color: var(--muted);
 }
 
 .recipe-steps {
@@ -600,8 +866,8 @@
 
 .add-recipe-btn {
   margin-top: 22px;
-  background: #8B5A3C;
-  color: #FFF;
+  background: var(--primary);
+  color: var(--surface);
   border: none;
   padding: 13px;
   border-radius: 12px;
@@ -612,10 +878,45 @@
 }
 
 .add-recipe-btn:hover {
-  background: #6f452c;
+  background: var(--primary-hover);
 }
 
 /* ---- Animated goal ring ---- */
 .progress-ring circle:last-child {
   transition: stroke-dashoffset 0.15s linear;
 }
+
+/* ---- Meal modal tabs ---- */
+.meal-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: var(--surface-softer);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.meal-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 8px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.meal-tab.active {
+  background: var(--surface);
+  color: var(--primary-dark);
+  box-shadow: 0 2px 8px rgba(61, 39, 27, 0.08);
+}
+
+.meal-modal > h3 {
+  margin-top: 8px;
+}
+
+

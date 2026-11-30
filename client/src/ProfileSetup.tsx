@@ -1,20 +1,20 @@
 import { useState } from "react";
 import BackgroundWaves from "./Background";
+import { saveProfile } from "./api";
 import "./ProfileSetup.css";
 
-const API_URL = import.meta.env.VITE_API_URL as string;
 const KG_TO_LBS = 2.2046226218;
 const CM_TO_IN = 0.3937007874;
 
 type Unit = "metric" | "imperial";
 
 interface ProfileSetupProps {
-  email: string;
   fullName: string;
+  authToken: string;
   onSaved: (age: number, weightKg: number, heightCm: number, unit: Unit) => void;
 }
 
-function ProfileSetup({ email, fullName, onSaved }: ProfileSetupProps) {
+function ProfileSetup({ fullName, authToken, onSaved }: ProfileSetupProps) {
   const [unit, setUnit] = useState<Unit>("metric");
   const [age, setAge] = useState<string>("");
 
@@ -93,31 +93,20 @@ function ProfileSetup({ email, fullName, onSaved }: ProfileSetupProps) {
 
     setLoading(true);
     try {
-      const res = await fetch(`${API_URL}/auth/profile`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          age: ageNum,
-          weightKg: Math.round(weightKg * 10) / 10,
-          heightCm: Math.round(heightCm),
-        }),
+      const { user } = await saveProfile(authToken, {
+        age: ageNum,
+        weightKg: Math.round(weightKg * 10) / 10,
+        heightCm: Math.round(heightCm),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.message || "Something went wrong.");
-        return;
-      }
-
       onSaved(
-        data.user.age !== null ? data.user.age : ageNum,
-        data.user.weightKg !== null ? data.user.weightKg : weightKg,
-        data.user.heightCm !== null ? data.user.heightCm : heightCm,
+        user.age !== null ? user.age : ageNum,
+        user.weightKg !== null ? user.weightKg : weightKg,
+        user.heightCm !== null ? user.heightCm : heightCm,
         unit
       );
-    } catch {
-      setError("Could not reach the server.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not reach the server.");
     } finally {
       setLoading(false);
     }
@@ -127,7 +116,6 @@ function ProfileSetup({ email, fullName, onSaved }: ProfileSetupProps) {
     <div className="profile-page">
       <BackgroundWaves />
       <div className="profile-card">
-        <div className="profile-mark" aria-hidden="true" />
         <h1>Tell us about yourself</h1>
         <p className="profile-subtitle">
           Hi {fullName || "there"}! Your age, weight and height help calculate a

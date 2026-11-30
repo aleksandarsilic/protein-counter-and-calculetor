@@ -1,5 +1,13 @@
-// TheMealDB API - free, no API key needed for basic usage.
-// Provides online meal images and step-by-step cooking instructions.
+// Recipes, through our own API.
+//
+// The server calls TheMealDB and caches the result. Ingredients and instructions
+// arrive already split into lists, so this file no longer walks the upstream's
+// flat strIngredient1..20 fields.
+
+import {
+  fetchRecipe as fetchRecipeRequest,
+  fetchSuggestions as fetchSuggestionsRequest,
+} from "./api";
 
 export interface MealSuggestion {
   idMeal: string;
@@ -16,54 +24,31 @@ export interface Recipe {
   ingredients: { name: string; measure: string }[];
 }
 
-const BASE = "https://www.themealdb.com/api/json/v1/1";
-
-// High-protein categories to show. Each maps to a search/filter call.
-const CATEGORIES = ["Chicken", "Beef", "Pork", "Seafood"];
-
 export async function fetchSuggestions(): Promise<MealSuggestion[]> {
-  const all: MealSuggestion[] = [];
-  for (const cat of CATEGORIES) {
-    try {
-      const res = await fetch(`${BASE}/filter.php?c=${encodeURIComponent(cat)}`);
-      const data = await res.json();
-      if (data && data.meals) {
-        all.push(...data.meals);
-      }
-    } catch {
-      // ignore a failed category
-    }
+  try {
+    const { meals } = await fetchSuggestionsRequest(30);
+    return meals.map((meal) => ({
+      idMeal: meal.id,
+      strMeal: meal.name,
+      strMealThumb: meal.image,
+    }));
+  } catch {
+    return [];
   }
-  // Return a deduplicated, capped list shuffled a bit for variety.
-  const unique = all.filter(
-    (m, i, arr) => arr.findIndex((x) => x.idMeal === m.idMeal) === i
-  );
-  return unique.slice(0, 30);
 }
 
 export async function fetchRecipe(id: string): Promise<Recipe | null> {
   try {
-    const res = await fetch(`${BASE}/lookup.php?i=${id}`);
-    const data = await res.json();
-    const meal = data && data.meals && data.meals[0];
-    if (!meal) return null;
-
-    const ingredients: { name: string; measure: string }[] = [];
-    for (let i = 1; i <= 20; i++) {
-      const name = meal[`strIngredient${i}`];
-      const measure = meal[`strMeasure${i}`];
-      if (name) {
-        ingredients.push({ name, measure: measure || "" });
-      }
-    }
-
+    const recipe = await fetchRecipeRequest(id);
     return {
-      idMeal: meal.idMeal,
-      strMeal: meal.strMeal,
-      strMealThumb: meal.strMealThumb,
-      strCategory: meal.strCategory,
-      strInstructions: meal.strInstructions,
-      ingredients,
+      idMeal: recipe.id,
+      strMeal: recipe.name,
+      strMealThumb: recipe.image,
+      strCategory: recipe.category ?? "",
+      // Joined for display; the split steps remain available as `instructions`
+      // on the API response for anyone who wants them.
+      strInstructions: recipe.instructionsText,
+      ingredients: recipe.ingredients,
     };
   } catch {
     return null;

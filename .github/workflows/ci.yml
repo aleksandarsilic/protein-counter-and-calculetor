@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  server:
+    name: Server (fmt, clippy, tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: server
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets -- -D warnings
+      # Tests must not reach the internet: every upstream is stubbed, so an
+      # accidental live call shows up as a failure rather than a passing test
+      # that depends on a third party being up.
+      - run: cargo test --all-targets
+
+  client:
+    name: Client (typecheck, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm audit --audit-level=high
+      # Same-origin API, which is what a production build uses.
+      - run: npm run build
+        env:
+          VITE_API_URL: ""
+      # The native projects must still be in step with the config and plugins.
+      - run: npx cap sync --deployment
+        env:
+          VITE_API_URL: ""

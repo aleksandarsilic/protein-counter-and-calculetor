@@ -1,0 +1,227 @@
+.legal-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.legal-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.legal-back:hover {
+  background: var(--surface-soft);
+}
+
+.legal-back svg {
+  width: 16px;
+  height: 16px;
+}
+
+.legal-brand {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.legal-nav-toggle {
+  display: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary-dark);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.legal-nav-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.legal-body {
+  display: flex;
+  gap: 32px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+  align-items: flex-start;
+}
+
+.legal-nav {
+  flex-shrink: 0;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 80px;
+}
+
+.legal-nav-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 8px 10px;
+}
+
+.legal-nav-link {
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.legal-nav-link:hover {
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+}
+
+.legal-nav-link.active {
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.legal-doc {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 40px;
+  box-shadow: 0 12px 40px rgba(61, 39, 27, 0.06);
+}
+
+.legal-doc h1 {
+  margin: 0 0 4px 0;
+  font-family: "Georgia", "Iowan Old Style", serif;
+  font-size: 26px;
+  color: var(--primary-dark);
+}
+
+.legal-updated {
+  margin: 0 0 18px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legal-intro {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  border-left: 3px solid var(--primary-soft);
+  padding-left: 14px;
+  margin: 0 0 22px 0;
+}
+
+.legal-section {
+  margin-bottom: 22px;
+}
+
+.legal-section h2 {
+  font-family: "Georgia", "Iowan Old Style", serif;
+  font-size: 17px;
+  color: var(--primary-dark);
+  margin: 0 0 8px 0;
+}
+
+.legal-section p {
+  margin: 0 0 10px 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.legal-section ul {
+  margin: 0 0 10px 0;
+  padding-left: 20px;
+}
+
+.legal-section li {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  margin-bottom: 4px;
+}
+
+.legal-footer-note {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.legal-cookie-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .legal-nav-toggle {
+    display: inline-flex;
+  }
+
+  .legal-body {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .legal-nav {
+    width: 100%;
+    position: static;
+    display: none;
+  }
+
+  .legal-nav.open {
+    display: flex;
+  }
+
+  .legal-doc {
+    padding: 24px 20px;
+  }
+}
+
+[data-theme="dark"] .legal-doc h1,
+[data-theme="dark"] .legal-section h2,
+[data-theme="dark"] .legal-back,
+[data-theme="dark"] .legal-nav-toggle,
+[data-theme="dark"] .legal-nav-link:hover {
+  color: var(--text);
+}
